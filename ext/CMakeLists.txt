@@ -9,9 +9,9 @@ target_include_directories(raylib PUBLIC
 )
 
 message(STATUS "Adding Flecs")
-option(FLECS_STATIC "Build static flecs lib" ON)
-option(FLECS_SHARED "Build shared flecs lib" OFF)
-option(FLECS_PIC "Compile static flecs lib with position independent code (PIC)" ON)
+option(FLECS_STATIC "Build static flecs lib" OFF)
+option(FLECS_SHARED "Build shared flecs lib" ON)
+option(FLECS_PIC "Compile static flecs lib with position independent code (PIC)" OFF)
 option(FLECS_TESTS "Build flecs tests" OFF)
 add_subdirectory("flecs")
 

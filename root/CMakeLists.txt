@@ -40,6 +40,9 @@ ${LIB_HDR}
 set_target_properties(${CMAKE_PROJECT_NAME}_lib PROPERTIES LINKER_LANGUAGE CXX)
 set_property(TARGET ${CMAKE_PROJECT_NAME}_lib PROPERTY CXX_STANDARD 23)
 
+# Add compiler debugging
+target_compile_options(${CMAKE_PROJECT_NAME}_lib PRIVATE -freport-bug)
+
 add_library(${CMAKE_PROJECT_NAME}::lib ALIAS ${CMAKE_PROJECT_NAME}_lib)
 
 ###################################################################
@@ -117,9 +120,9 @@ ${SCRIPTS}
 # Set target include directories
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
 "${PROJECT_SOURCE_DIR}/"
-"${PROJECT_SOURCE_DIR}/root"
-"${PROJECT_SOURCE_DIR}/root/src"
-"${PROJECT_SOURCE_DIR}/ext/flecs/distr"
+"${PROJECT_SOURCE_DIR}/root/"
+"${PROJECT_SOURCE_DIR}/root/src/"
+"${PROJECT_SOURCE_DIR}/ext/flecs/distr/"
 )
 
 # Link libraries to .exe
@@ -143,6 +146,9 @@ endif()
 
 # Change working directory
 set_property(TARGET ${CMAKE_PROJECT_NAME} PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}/build")
+
+# add bug report
+target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE -freport-bug)
 
 # Copy resources to the right folder
 add_custom_command(
