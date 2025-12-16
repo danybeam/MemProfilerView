@@ -194,6 +194,9 @@ bool fw::FWCore::ProcessSDLEvent_wrapper(void* userData, SDL_Event* event)
 // ReSharper disable once CppMemberFunctionMayBeStatic
 bool fw::FWCore::ProcessSDLEvent(SDL_Event* event)
 {
+    // TODO(!danybeam) handle more gracefully
+    static bool bShiftPressed = false;
+
     switch (event->type)
     {
     case SDL_EVENT_MOUSE_WHEEL:
@@ -205,8 +208,33 @@ bool fw::FWCore::ProcessSDLEvent(SDL_Event* event)
 
             float acceleration = this->mouse_wheel_acceleration_;
 
-            m_mouse_wheel_.x += event->wheel.x * acceleration;
-            m_mouse_wheel_.y += event->wheel.y * acceleration;
+            float x = event->wheel.x;
+            float y = event->wheel.y;
+
+            if (bShiftPressed)
+            {
+                float temp = x;
+                x = -y;
+                y = temp;
+            }
+
+            m_mouse_wheel_.x += x * acceleration;
+            m_mouse_wheel_.y += y * acceleration;
+        }
+        break;
+    case SDL_EVENT_KEY_DOWN:
+        {
+            SDL_Log("SDL_EVENT_KEY_DOWN");
+            SDL_Log("Key down: %d", event->key.key);
+            bShiftPressed = event->key.key == SDLK_LSHIFT || event->key.key == SDLK_RSHIFT;
+        }
+        break;
+    case SDL_EVENT_KEY_UP:
+        {
+            // TODO(!danybeam) keep track more robustly.
+            SDL_Log("SDL_EVENT_KEY_DOWN");
+            SDL_Log("Key down: %d", event->key.key);
+            bShiftPressed = !(event->key.key == SDLK_LSHIFT || event->key.key == SDLK_RSHIFT);
         }
         break;
     default:

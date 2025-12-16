@@ -19,3 +19,9 @@ build/
 
 # Jujutsu folder
 .jj/
+
+# Clion folder
+.idea/
+
+# resluts file from program
+results.json

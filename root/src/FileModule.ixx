@@ -2,18 +2,18 @@
 module;
 
 // Flecs doesn't work properly unless included like this
-#include <flecs.h>;
-
-export module FilesModule;
+#include <flecs.h>
 
 // System headers
-import <fstream>;
-import <string>;
-import <vector>;
+#include <fstream>
+#include <string>
+#include <vector>
 
 // Lib and internal headers
-import <raylib.h>;
-import <nlohmann/json.hpp>;
+#include <raylib.h>
+#include <nlohmann/json.hpp>
+
+export module FilesModule;
 
 using json = nlohmann::json;
 
@@ -175,7 +175,7 @@ void checkFileDropped(flecs::iter& it, size_t, mem_profile_viewer::File_Holder& 
     {
         return; // already processed
     }
-    
+
     if (file.file.is_open())
     {
         file.file.close();

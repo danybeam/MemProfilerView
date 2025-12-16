@@ -4,9 +4,10 @@
 #include <Clay/clay.h>
 #pragma warning( pop )
 
+#include <algorithm>
+
 export module Maths:Vector;
 
-import <algorithm>;
 
 export namespace mem_profile_viewer
 {

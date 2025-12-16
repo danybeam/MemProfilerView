@@ -3,8 +3,8 @@
 module;
 
 // Includes that don't play as nicely with the import mechanics
-#include <flecs.h>;
-#include <raylib.h>;
+#include <flecs.h>
+#include <raylib.h>
 #include <unordered_map>
 #include <format>
 
@@ -18,9 +18,10 @@ module;
 
 #pragma warning( pop )
 
+#include <Font.h>
+
 export module ProfilingRenderer;
 
-import <Font.h>;
 
 import FilesModule;
 import IOState;
@@ -296,13 +297,17 @@ void update_ui_elements(
         offset.y
     };
 
+    // TODO(!danybeam) dynamic scaling of some sort
+    // TODO(!danybeam) ctrl + mouse wheel controls scale
+
     // simpler as it scrolls in 2 directions
     offset = bar_holder.reference_scroll_offset - bar_holder.current_scroll_offset;
-    offset.Clamp(
+    // TODO(!danybeam) Fix clamp
+   /* offset.Clamp(
         rendering_cache.maxDuration > 0 ? GetScreenWidth() / 2 - rendering_cache.maxDuration : -1,
         0,
         mem_profile_viewer::CLAMP_DIMENSION::X_DIMENSION
-    );
+    );*/
     bar_holder.config.clip.childOffset = offset;
 }
 

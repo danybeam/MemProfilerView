@@ -2,10 +2,10 @@
 
 #define _USE_MATH_DEFINES
 #include <cmath>
+#include <functional>
 
 export module Maths:Easing;
 
-import <functional>;
 
 export namespace mem_profile_viewer
 {

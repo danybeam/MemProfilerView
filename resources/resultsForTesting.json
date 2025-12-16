@@ -3,11 +3,11 @@
     "traceEvents": [
         {
             "cat": "Deallocated mem",
-            "dur(us)": 20333239,
+            "dur(us)": 1000000,
             "name": "000001F9354B9D10",
             "tid": 1355035434,
             "tStart": 5764467944,
-            "tEnd": 5784801183,
+            "tEnd": 5765467944,
             "size": 8,
             "callStack": [
                 "C:/src/MemProfilerView/root/lib/profiler.ixx(444): MemProfileViewer!ProfilingModule::InstrumentationMemory::Register_push+0x7A",
@@ -24,7 +24,7 @@
         },
         {
             "cat": "Memory leaked",
-            "dur(us)": 20285274,
+            "dur(us)": 1000000,
             "name": "000001F939572910",
             "tid": 1355035434,
             "tStart": 5764496527,
@@ -68,11 +68,11 @@
         },
         {
             "cat": "Deallocated mem",
-            "dur(us)": 20284144,
+            "dur(us)": 1000000,
             "name": "000001F939572A50",
             "tid": 1355035434,
             "tStart": 5764497648,
-            "tEnd": 5784781792,
+            "tEnd": 5765497648,
             "size": 16,
             "callStack": [
                 "C:/src/MemProfilerView/root/lib/profiler.ixx(444): MemProfileViewer!ProfilingModule::InstrumentationMemory::Register_push+0x7A",

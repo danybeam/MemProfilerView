@@ -1,7 +1,8 @@
 module;
 
+#include <chrono>
+
 export module utils;
-import <chrono>;
 
 namespace utils
 {
